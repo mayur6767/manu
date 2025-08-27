@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mansi's Portal</title>
+    <!-- Tailwind CSS for beautiful styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for the sky blue theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4ff; /* Light sky blue */
+        }
+        .portal-main-bg {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        .text-shadow-custom {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .heart-animation {
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .fade-in {
+            animation: fadeIn 1.5s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Style for the sidebar background */
+        .sidebar-bg {
+            background-color: #2b6cb0; /* Darker blue for sidebar */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 transition-all duration-700 ease-in-out">
+
+    <!-- The main container for all content -->
+    <div id="proposal-container" class="relative w-full max-w-7xl h-full rounded-3xl shadow-2xl transition-all duration-700 ease-in-out flex flex-col items-center justify-center">
+        <!-- Content will be injected here by JavaScript -->
+    </div>
+
+    <script>
+        // Array of messages and actions for each step of the surprise
+        const steps = [
+            {
+                // The new first page, styled to look like a college portal
+                isPortalPage: true,
+            },
+            {
+                title: 'A surprise for you, Mansi!',
+                text: 'Click the button below to begin.',
+                buttonText: 'Click Me',
+            },
+            {
+                title: 'Remember this?',
+                text: 'The day my life changed forever.',
+                buttonText: 'Next',
+            },
+            {
+                title: 'Every moment with you...',
+                text: 'Is a beautiful gift that I cherish.',
+                buttonText: 'Next',
+            },
+            {
+                title: 'Mansi, you are my everything.',
+                text: 'You make me a better person every day. I promise to always love and cherish you, to make you laugh when you\'re sad, and to stand by you through everything. My heart is yours, and my future is with you.',
+                buttonText: 'Will you marry me?',
+                final: true
+            },
+            {
+                title: 'SHE SAID YES! ✨❤️',
+                text: 'This is just the beginning of our beautiful story. I love you more than words can say.',
+            }
+        ];
+
+        let currentStep = 0;
+        const container = document.getElementById('proposal-container');
+        const body = document.body;
+
+        // Function to update the content based on the current step
+        function updateContent() {
+            const step = steps[currentStep];
+
+            // Change the body and container styling based on the current step
+            if (step.isPortalPage) {
+                // Style for the "official" looking page
+                body.classList.add('bg-blue-100');
+                container.className = 'w-full max-w-7xl h-[80vh] flex portal-main-bg overflow-hidden shadow-2xl rounded-3xl';
+                renderPortalPage();
+            } else {
+                // Style for the romantic pages
+                body.classList.remove('bg-blue-100');
+                body.classList.add('bg-[rgb(252,227,231)]', 'bg-[rgb(255,233,242)]');
+                container.className = 'relative w-full max-w-2xl bg-white p-8 md:p-12 lg:p-16 rounded-3xl shadow-2xl transition-all duration-700 ease-in-out transform scale-105 flex flex-col items-center justify-center';
+                renderRomanticPage();
+            }
+        }
+
+        // Renders the complex portal dashboard page
+        function renderPortalPage() {
+            container.innerHTML = `
+                <!-- Left Sidebar -->
+                <div class="sidebar-bg w-1/4 p-6 text-white flex flex-col items-center justify-between">
+                    <div>
+                        <!-- Logo -->
+                        <div class="flex items-center justify-center p-4">
+                            <i class="fas fa-graduation-cap text-6xl text-blue-300"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-center mt-2">Mansi Portal</h2>
+                        
+                        <!-- Nav Items -->
+                        <nav class="mt-8 space-y-4">
+                            <a href="#" class="block py-2 px-4 rounded-xl transition-colors duration-200 hover:bg-blue-600 font-semibold cursor-default pointer-events-none flex items-center space-x-3">
+                                <i class="fas fa-chart-line"></i><span>Dashboard</span>
+                            </a>
+                            <a href="#" class="block py-2 px-4 rounded-xl transition-colors duration-200 hover:bg-blue-600 font-semibold cursor-default pointer-events-none flex items-center space-x-3">
+                                <i class="fas fa-credit-card"></i><span>Payment Info</span>
+                            </a>
+                            <a href="#" class="block py-2 px-4 rounded-xl transition-colors duration-200 hover:bg-blue-600 font-semibold cursor-default pointer-events-none flex items-center space-x-3">
+                                <i class="fas fa-user-plus"></i><span>Registration</span>
+                            </a>
+                            <a href="#" class="block py-2 px-4 rounded-xl transition-colors duration-200 hover:bg-blue-600 font-semibold cursor-default pointer-events-none flex items-center space-x-3">
+                                <i class="fas fa-book"></i><span>Courses</span>
+                            </a>
+                        </nav>
+                    </div>
+                    <!-- Logout Button -->
+                    <button class="w-full py-2 px-4 rounded-full bg-blue-500 hover:bg-blue-600 transition-colors duration-300 pointer-events-none opacity-50 cursor-default">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="w-3/4 p-8 flex flex-col space-y-8">
+                    <!-- Header -->
+                    <header class="flex justify-between items-center">
+                        <div class="relative w-1/2">
+                            <input type="text" placeholder="Search..." class="w-full p-2 pl-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">Mansi</p>
+                                <p class="text-sm text-gray-500">My Favourite Person</p>
+                            </div>
+                            <img src="https://placehold.co/40x40/5e81f4/ffffff?text=M" class="rounded-full border-2 border-blue-500">
+                        </div>
+                    </header>
+
+                    <!-- Main Welcome Section -->
+                    <div class="bg-blue-200 p-8 rounded-3xl flex items-center justify-between">
+                        <div class="text-blue-800">
+                            <h1 class="text-4xl font-extrabold mb-2">Welcome back, Mansi!</h1>
+                            <p class="text-lg">Always stay updated in your student portal!</p>
+                            <button id="next-button" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-300 ease-in-out transform hover:scale-105">
+                                View Your Notice
+                            </button>
+                        </div>
+                        <!-- Placeholder for the character -->
+                        <img src="https://placehold.co/150x150/5e81f4/ffffff?text=🎉" alt="Mascot" class="hidden md:block">
+                    </div>
+
+                    <!-- Enrolled Courses Section -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-2xl font-bold text-gray-800">Enrolled Courses</h2>
+                            <button class="text-blue-500 hover:text-blue-700 transition-colors duration-200 cursor-default pointer-events-none">See all</button>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Course 1 -->
+                            <div class="bg-gray-100 p-6 rounded-2xl flex items-center space-x-4 cursor-default pointer-events-none">
+                                <div class="w-16 h-16 bg-blue-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-laptop-code text-3xl text-white"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-gray-800">Object Oriented Programming</h3>
+                                    <p class="text-sm text-gray-500">Spring 2023</p>
+                                </div>
+                            </div>
+                            <!-- Course 2 -->
+                            <div class="bg-gray-100 p-6 rounded-2xl flex items-center space-x-4 cursor-default pointer-events-none">
+                                <div class="w-16 h-16 bg-blue-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-database text-3xl text-white"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-gray-800">Fundamentals of Database Systems</h3>
+                                    <p class="text-sm text-gray-500">Spring 2023</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            // Add a click event listener to the "Proceed" button on the portal page
+            document.getElementById('next-button').addEventListener('click', () => {
+                currentStep++;
+                updateContent();
+            });
+        }
+
+        // Renders the romantic proposal pages
+        function renderRomanticPage() {
+            const step = steps[currentStep];
+            let contentHTML = `
+                <div class="fade-in text-center">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#7b2cbf] text-shadow-custom mb-6 tracking-wide">
+                        ${step.title}
+                    </h1>
+                    <p class="text-lg md:text-xl lg:text-2xl text-gray-700 leading-relaxed mb-8">
+                        ${step.text}
+                    </p>
+            `;
+            
+            // Logic for the final proposal page with Yes/No buttons
+            if (currentStep === 4) {
+                contentHTML += `
+                    <div class="flex justify-center space-x-4 mt-8">
+                        <button id="yes-button" class="bg-green-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                            Yes
+                        </button>
+                        <button id="no-button" class="bg-red-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-red-500 focus:ring-opacity-50">
+                            No
+                        </button>
+                    </div>
+                `;
+            } else if (step.buttonText) {
+                contentHTML += `
+                    <button id="next-button" class="bg-[#e57a8a] text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-[#e57a8a] focus:ring-opacity-50">
+                        ${step.buttonText}
+                    </button>
+                `;
+            }
+
+            if (step.final) {
+                 contentHTML += `
+                    <div class="mt-8 heart-animation">
+                        <i class="fas fa-heart text-7xl text-[#7b2cbf]"></i>
+                    </div>
+                `;
+            }
+            
+            contentHTML += `</div>`;
+            container.innerHTML = contentHTML;
+
+            // Add event listeners for the new Yes/No buttons
+            const yesButton = document.getElementById('yes-button');
+            const noButton = document.getElementById('no-button');
+            
+            if (yesButton) {
+                yesButton.addEventListener('click', () => {
+                    const yesStep = steps.find(s => s.special === 'yes');
+                    if (yesStep) {
+                        currentStep = steps.indexOf(yesStep);
+                        updateContent();
+                    }
+                });
+            }
+
+            if (noButton) {
+                noButton.addEventListener('click', () => {
+                    const noStep = steps.find(s => s.special === 'no');
+                    if (noStep) {
+                        currentStep = steps.indexOf(noStep);
+                        updateContent();
+                    }
+                });
+            }
+
+            const nextButton = document.getElementById('next-button');
+            if (nextButton) {
+                nextButton.addEventListener('click', () => {
+                    currentStep++;
+                    updateContent();
+                });
+            }
+        }
+        
+        // Initialize the website on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent();
+        });
+    </script>
+</body>
+</html>
